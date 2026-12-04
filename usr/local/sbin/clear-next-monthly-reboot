@@ -1,0 +1,19 @@
+#!/bin/bash
+#
+# Remove any one-time override and restore the default monthly schedule immediately.
+#
+
+set -e
+source /usr/local/lib/monthly-reboot/common.sh
+
+clear_override
+clear_skip_marker
+
+systemctl daemon-reload
+systemctl restart monthly-reboot.timer
+
+log_monthly_reboot "Cleared one-time reboot override and restored the default monthly schedule"
+
+echo "One-time override cleared."
+echo
+systemctl list-timers monthly-reboot.timer --all

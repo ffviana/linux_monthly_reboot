@@ -1,0 +1,7 @@
+[Unit]
+Description=Reboot the analysis computer on schedule
+Documentation=man:systemd.service(5)
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/monthly-reboot-run.sh

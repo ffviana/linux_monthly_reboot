@@ -1,0 +1,76 @@
+#!/bin/bash
+#
+# Replace only the next reboot with a one-time custom date.
+#
+# Examples:
+#   sudo set-next-monthly-reboot "2026-03-31 22:00:00"
+#   sudo set-next-monthly-reboot "2026-04-08 22:30:00"
+#
+
+set -e
+source /usr/local/lib/monthly-reboot/common.sh
+
+if [ $# -ne 1 ]; then
+    echo "Usage: sudo set-next-monthly-reboot 'YYYY-MM-DD HH:MM:SS'"
+    exit 1
+fi
+
+TARGET_RAW="$1"
+
+TARGET_EPOCH="$(date -d "$TARGET_RAW" +%s 2>/dev/null)" || {
+    echo "Invalid date/time format."
+    echo "Example: sudo set-next-monthly-reboot '2026-03-31 22:00:00'"
+    exit 1
+}
+
+NOW_EPOCH="$(date +%s)"
+if [ "$TARGET_EPOCH" -le "$NOW_EPOCH" ]; then
+    echo "The requested reboot time must be in the future."
+    exit 1
+fi
+
+# The next currently scheduled regular reboot.
+CURRENT_NEXT_EPOCH="$(get_timer_next_epoch)" || {
+    echo "Could not determine the next scheduled reboot from systemd."
+    exit 1
+}
+
+# The regular reboot after that one.
+SECOND_REGULAR_EPOCH="$(get_next_regular_after_epoch "$CURRENT_NEXT_EPOCH")"
+
+# Only allow replacing the next reboot, not multiple future cycles.
+if [ "$TARGET_EPOCH" -ge "$SECOND_REGULAR_EPOCH" ]; then
+    echo "The requested date is too far in the future."
+    echo "It must be before the following regular reboot: $(format_epoch "$SECOND_REGULAR_EPOCH")"
+    exit 1
+fi
+
+mkdir -p "$OVERRIDE_DIR"
+
+cat > "$OVERRIDE_FILE" <<EOF
+[Timer]
+# Clear the default schedule from the main timer.
+OnCalendar=
+
+# Use this one-time date for the next reboot only.
+OnCalendar=$(date -d "@$TARGET_EPOCH" '+%Y-%m-%d %H:%M:%S')
+EOF
+
+# If the custom reboot is before the next regular one, skip that regular reboot.
+if [ "$TARGET_EPOCH" -lt "$CURRENT_NEXT_EPOCH" ]; then
+    echo "$CURRENT_NEXT_EPOCH" > "$SKIP_FILE"
+    log_monthly_reboot "Set one-time reboot for $(format_epoch "$TARGET_EPOCH"); the regular reboot on $(format_epoch "$CURRENT_NEXT_EPOCH") will be skipped"
+else
+    clear_skip_marker
+    log_monthly_reboot "Set one-time reboot for $(format_epoch "$TARGET_EPOCH")"
+fi
+
+systemctl daemon-reload
+systemctl restart monthly-reboot.timer
+
+echo "Next reboot set to: $(format_epoch "$TARGET_EPOCH")"
+if [ -f "$SKIP_FILE" ]; then
+    echo "The regular reboot on $(format_epoch "$(cat "$SKIP_FILE")") will be skipped."
+fi
+echo
+systemctl list-timers monthly-reboot.timer --all
