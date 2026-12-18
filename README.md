@@ -71,3 +71,19 @@ git commit -am "..."  # record it
 `install.sh` copies the files (it doesn't symlink them), so editing the repo changes nothing on the system until you deploy. It doesn't touch an active override or skip marker.
 
 If someone edited a live file directly, `./install.sh diff` shows it. Pull the live files into the repo with `./install.sh import`, review with `git diff`, and commit; otherwise the next deploy overwrites the live edit.
+
+## tools/ramtest/: RAM test from Linux (not deployed by install.sh)
+
+`ramtest.sh` runs 16 parallel memtester copies over almost all free RAM (keeps 12 GiB for the system).
+Run it with the machine idle, inside tmux: `sudo bash tools/ramtest/ramtest.sh <label>`.
+Logs go to `/var/tmp/ramtest/<label>/`; `info.txt` records the installed DIMMs.
+
+Check a run:
+
+    grep -c Done /var/tmp/ramtest/<label>/*.log      # each file should show 1
+    grep -al FAILURE /var/tmp/ramtest/<label>/*.log  # any file listed = errors
+
+Dec 2026: bit-61 errors traced to the stick originally in slot A2 (removed; neurinho runs on 7 sticks, 224 GB, DDR4-2666).
+Summary per run in `tools/ramtest/results_2026-12.txt`; raw logs not kept.
+Notes: dmidecode serials can be stale after swapping identical sticks, so track sticks by physical label.
+After any RAM change the BIOS stops at a "memory changed" prompt (press F1).

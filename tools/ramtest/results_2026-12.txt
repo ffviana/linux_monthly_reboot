@@ -1,0 +1,220 @@
+== all8
+all8: testing 16 x 13G = 208G
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Serial Number: E63A9C4C
+	Part Number: CT32G4DFD832A.M16FF
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL A
+	Serial Number: 324DC1D4
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324DC882
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324D9A21
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DBDEB
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DC801
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL D
+	Serial Number: 324DBFBB
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL D
+	Serial Number: 324DC5BF
+	Part Number: 16ATF4G64AZ-3G2F1   
+-- copies done: 16/16
+-- failures:
+      1 FAILURE: 0x00800000 != 0x2000000000800000 at offset 0xad4156e8
+      1 FAILURE: 0x00800000 != 0x2000000000800000 at offset 0xad4766e8
+      1 FAILURE: 0x00800000 != 0x2000000000800000 at offset 0xad6d56e8
+      1 FAILURE: 0x01000000 != 0x2000000001000000 at offset 0xad3086e8
+      1 FAILURE: 0x01000000 != 0x2000000001000000 at offset 0xad6486e8
+      1 FAILURE: 0x100000000000000 != 0x2100000000000000 at offset 0xaa79e6e8
+      1 FAILURE: 0x2000000000000 != 0x2002000000000000 at offset 0xad4156e8
+      1 FAILURE: 0x2000000000000 != 0x2002000000000000 at offset 0xad4766e8
+      1 FAILURE: 0x400000000 != 0x2000000400000000 at offset 0xa6ee46e8
+      1 FAILURE: 0x40000000 != 0x2000000040000000 at offset 0xa9a836e8
+      1 FAILURE: 0x8f8f8f8f8f8f8f8f != 0xaf8f8f8f8f8f8f8f at offset 0xa6bae6e8
+      1 FAILURE: 0xaaaaaaaaaaaaaaaa != 0x8aaaaaaaaaaaaaaa at offset 0xb049c6e8
+      1 FAILURE: 0xd1d1d1d1d1d1d1d1 != 0xf1d1d1d1d1d1d1d1 at offset 0xa6a9d6e8
+      1 FAILURE: 0xe7e7e7e7e7e7e7e7 != 0xc7e7e7e7e7e7e7e7 at offset 0xa93f56e8
+      1 FAILURE: 0xebffffffffffffff != 0xcbffffffffffffff at offset 0xae31e6e8
+      1 FAILURE: 0xf7ffffffffffffff != 0xd7ffffffffffffff at offset 0xa6bbc6e8
+      1 FAILURE: 0xfbffffffffffffff != 0xdbffffffffffffff at offset 0xa89bd6e8
+      1 FAILURE: 0xfebfffffffffffff != 0xdebfffffffffffff at offset 0xae8d46e8
+      1 FAILURE: 0xfebfffffffffffff != 0xdebfffffffffffff at offset 0xaec756e8
+      1 FAILURE: 0xfebfffffffffffff != 0xdebfffffffffffff at offset 0xaee146e8
+      1 FAILURE: 0xffffdfffffffffff != 0xdfffdfffffffffff at offset 0xaf9f86e8
+      1 FAILURE: 0xffffdfffffffffff != 0xdfffdfffffffffff at offset 0xafd386e8
+      1 FAILURE: 0xffffff5fffffffff != 0xdfffff5fffffffff at offset 0xae10c6e8
+      1 FAILURE: 0xffffffffdfffffff != 0xdfffffffdfffffff at offset 0xadece6e8
+      1 FAILURE: 0xffffffffffafffff != 0xdfffffffffafffff at offset 0xadece6e8
+      1 FAILURE: 0xffffffffffff7fff != 0xdfffffffffff7fff at offset 0xad56f6e8
+      1 FAILURE: 0xffffffffffffbfff != 0xdfffffffffffbfff at offset 0xa62b76e8
+      1 FAILURE: 0xffffffffffffd7ff != 0xdfffffffffffd7ff at offset 0xabca46e8
+      1 FAILURE: 0xffffffffffffffeb != 0xdfffffffffffffeb at offset 0xaf9f86e8
+      1 FAILURE: 0xffffffffffffffeb != 0xdfffffffffffffeb at offset 0xafd386e8
+      1 FAILURE: 0xffffffffffffffeb != 0xdfffffffffffffeb at offset 0xaff976e8
+      1 FAILURE: 0xfffffffffffffff5 != 0xdffffffffffffff5 at offset 0xad48b6e8
+      1 FAILURE: 0xfffffffffffffffb != 0xdffffffffffffffb at offset 0xa69646e8
+      1 FAILURE: 0xfffffffffffffffd != 0xdffffffffffffffd at offset 0xadad76e8
+
+== final7
+final7: testing 16 x 12G = 192G
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL A
+	Serial Number: E63A9C4C
+	Part Number: CT32G4DFD832A.M16FF
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324DC882
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324D9A21
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DBDEB
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DC801
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL D
+	Serial Number: 324DBFBB
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL D
+	Serial Number: 324DC5BF
+	Part Number: 16ATF4G64AZ-3G2F1   
+-- copies done: 16/16
+-- failures:
+
+== test1
+test1: testing 16 x 0G = 0G
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL A
+	Serial Number: 324DC1D4
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324D9A21
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL C
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DC801
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL D
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL D
+	Serial Number: 324DC5BF
+	Part Number: 16ATF4G64AZ-3G2F1   
+-- copies done: 0/16
+-- failures:
+      1 FAILURE: 0x1414141414141414 != 0x3414141414141414 at offset 0x49cec6e8
+
+== test2
+test2: testing 16 x 6G = 96G
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL A
+	Serial Number: E63A9C4C
+	Part Number: CT32G4DFD832A.M16FF
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324D9A21
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL C
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DC801
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL D
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL D
+	Serial Number: 324DC5BF
+	Part Number: 16ATF4G64AZ-3G2F1   
+-- copies done: 16/16
+-- failures:
+
+== test3
+test3: testing 16 x 4G = 64G
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL A
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL A
+	Serial Number: E63A9C4C
+	Part Number: CT32G4DFD832A.M16FF
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL B
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL B
+	Serial Number: 324D9A21
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL C
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL C
+	Serial Number: 324DC801
+	Part Number: 16ATF4G64AZ-3G2F1   
+	Locator: DIMM 0
+	Bank Locator: P0 CHANNEL D
+	Serial Number: Unknown
+	Part Number: Unknown
+	Locator: DIMM 1
+	Bank Locator: P0 CHANNEL D
+	Serial Number: Unknown
+	Part Number: Unknown
+-- copies done: 16/16
+-- failures:
+
